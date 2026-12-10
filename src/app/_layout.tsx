@@ -6,6 +6,7 @@ import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
 import { AppStateProvider, useApp } from '@/state/AppState';
 import { ZUGANGS_HASH } from '@/logic/zugang';
+import { FeedbackKnopf } from '@/ui/Feedback';
 import { Haftungshinweis } from '@/ui/Haftungshinweis';
 import { Zugangssperre } from '@/ui/Zugangssperre';
 import { useFarben } from '@/ui/theme';
@@ -74,6 +75,8 @@ function Navigation() {
         <Stack.Screen name="profil" options={{ title: 'Profil' }} />
         <Stack.Screen name="vergleich/[thema]" options={{ title: 'Bereichsvergleich' }} />
       </Stack>
+      {/* Feedback-Symbol unten links, sobald Code und Hinweis bestätigt sind */}
+      {zugang && hinweisBestaetigt ? <FeedbackKnopf /> : null}
       {/* Zugangscode (nur Web), danach Haftungshinweis bei jedem App-Start – beide über allem anderen */}
       {!zugang ? (
         <View style={[StyleSheet.absoluteFill, { zIndex: 20 }]}>
